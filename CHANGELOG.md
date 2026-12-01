@@ -11,6 +11,11 @@ Notable changes per release. The version lives in `dkms.conf` and is mirrored by
 - `1043:89ED`, the plain ROG Astral RTX 5090 LC (`ROG-ASTRAL-LC-RTX5090-32G-GAMING`),
   reported in issue #5. That card attached only with `allow_unknown=1`, and udev did not
   autoload the module for it.
+- Four plain (non-OC) Astral ids, listed as inherited: `1043:89E4` and `1043:89E5`, the ROG
+  Astral RTX 5090 and its `-PF` variant, by the part numbers in their BIOS images on
+  TechPowerUp; and `1043:89DF` and `1043:8A2C`, the RTX 5080 and RTX 5080 White, from
+  OpenRGB's device registry. None has been read on Linux. Owners of these cards previously
+  needed `allow_unknown=1`, as the issue #5 owner did.
 
 ### Changed
 

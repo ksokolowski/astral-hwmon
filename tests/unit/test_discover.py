@@ -60,8 +60,9 @@ def test_empty_sysfs_returns_none(tmp_path: Path) -> None:
 
 
 def test_allowlist_matches_windows_project() -> None:
-    """The eight published ASUS Astral SKU ids, plus 0x89ED from an owner report."""
-    assert len(ASTRAL_SUBSYSTEM_IDS) == 9
+    """The eight published ASUS Astral SKU ids, 0x89ED from an owner report, and the
+    four plain-model ids found in BIOS images and OpenRGB's registry."""
+    assert len(ASTRAL_SUBSYSTEM_IDS) == 13
     assert ASTRAL_SUBSYSTEM_IDS[RTX5090_OC] == "ROG Astral RTX 5090 OC"
 
 

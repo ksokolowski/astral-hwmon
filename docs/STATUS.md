@@ -197,7 +197,7 @@ The busiest pin never passed 7.6 A, so R1 (9.2 A) would have stayed silent throu
 the min/max rule catches this failure, which is the case `guard/README.md` makes for it. Four
 frames from this card are now in `tests/data/guard-cases.jsonl`.
 
-The other six ids are still published Astral SKUs listed on that assumption; each wants an
+The other ten ids are still published Astral SKUs listed on that assumption; each wants an
 owner report. The `card-report` issue template is the whole mechanism for closing this — it
 cannot be closed from this machine, and five unprompted reports are proof the mechanism works.
 
@@ -289,5 +289,5 @@ Kept because each is a trap that could be reintroduced:
 4. Test the response side: how fast `nvidia-smi -lgc` / `-pl` actually caps, and whether it
    restores exactly. It is the last unmeasured half of `docs/GUARD-DESIGN.md`, and the
    prerequisite for `astral-guard` ever growing a mitigation mode.
-5. Collect owner reports for the six remaining unverified ids, via the `card-report` issue
+5. Collect owner reports for the ten remaining unverified ids, via the `card-report` issue
    template.

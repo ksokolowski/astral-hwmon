@@ -30,15 +30,23 @@ _ADAPTER_RE = re.compile(r"^NVIDIA i2c adapter (\d+)\b")
 # told apart by the part number each BIOS image carries beside its subsystem id
 # (TechPowerUp VGA BIOS 275809 and 282016): 0x89EC is the LC OC Edition
 # (ROG-ASTRAL-LC-RTX5090-O32G-GAMING), 0x89ED the plain LC (-32G-GAMING).
+# Plain-model ids, none yet read on Linux: 0x89E4 (ROG-ASTRAL-RTX5090-32G-GAMING,
+# TechPowerUp VGA BIOS 277548) and 0x89E5 (its -PF variant, same database), by the
+# part number in each BIOS image; 0x89DF and 0x8A2C (RTX 5080, RTX 5080 White)
+# from OpenRGB's registry only.
 ASTRAL_SUBSYSTEM_IDS: dict[int, str] = {
     0x89EA1043: "ROG Astral RTX 5090D OC",
     0x8A611043: "ROG Astral RTX 5090 Matrix",
     0x89EC1043: "ROG Astral RTX 5090 LC OC",
     0x89ED1043: "ROG Astral RTX 5090 LC",
     0x89E31043: "ROG Astral RTX 5090 OC",
+    0x89E41043: "ROG Astral RTX 5090",
+    0x89E51043: "ROG Astral RTX 5090",
     0x89DE1043: "ROG Astral RTX 5080 OC",
+    0x89DF1043: "ROG Astral RTX 5080",
     0x8A2E1043: "ROG Astral RTX 5090 OC White",
     0x8A2B1043: "ROG Astral RTX 5080 OC White",
+    0x8A2C1043: "ROG Astral RTX 5080 White",
     0x8A451043: "ROG Astral RTX 5080 OC Hatsune Miku",
 }
 

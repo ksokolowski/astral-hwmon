@@ -45,13 +45,17 @@ including non-Astral RTX 5080/5090 cards.
 | Subsystem ID | Model | Linux-verified |
 |---|---|---|
 | `1043:89E3` | ROG Astral RTX 5090 OC | yes |
+| `1043:89E4` | ROG Astral RTX 5090 | inherited |
+| `1043:89E5` | ROG Astral RTX 5090 | inherited |
 | `1043:89EA` | ROG Astral RTX 5090D OC | inherited |
 | `1043:8A61` | ROG Astral RTX 5090 Matrix | inherited |
 | `1043:89EC` | ROG Astral RTX 5090 LC OC | yes |
 | `1043:89ED` | ROG Astral RTX 5090 LC | yes |
 | `1043:89DE` | ROG Astral RTX 5080 OC | inherited |
+| `1043:89DF` | ROG Astral RTX 5080 | inherited |
 | `1043:8A2E` | ROG Astral RTX 5090 OC White | inherited |
 | `1043:8A2B` | ROG Astral RTX 5080 OC White | inherited |
+| `1043:8A2C` | ROG Astral RTX 5080 White | inherited |
 | `1043:8A45` | ROG Astral RTX 5080 OC Hatsune Miku | inherited |
 
 "Inherited" means the id is a published Astral SKU listed on the assumption that the sensor
@@ -62,7 +66,7 @@ with the driver. The same card then caught a cable with failing contacts ([issue
 [data](docs/measurements/2026-10-24/)). The LC comes under two ids: `1043:89EC` is the OC Edition
 (`ROG-ASTRAL-LC-RTX5090-O32G-GAMING`) and `1043:89ED` the plain LC (`-32G-GAMING`), as both
 the owner reports and the part numbers in the cards' BIOS images show. **A report
-from any of the other six is the single most useful contribution to this project**, and there
+from any of the other ten is the single most useful contribution to this project**, and there
 is a [card report issue template][card-report] for it. Reports that it does *not* work are
 just as welcome.
 
@@ -303,9 +307,9 @@ upstreaming realistic; `docs/STATUS.md` records where that stands and what was c
 **The protocol was measured, not documented.** The register layout, scaling and pin order in
 `docs/measurements/` came from reading the author's own card and cross-checking against
 independent public descriptions. It reproduces exactly and it agrees with two separate
-implementations here, but ASUS has published nothing, and two cards out of eight is a thin
-basis for an ABI the kernel would then have to keep. Reports from the other six subsystem ids
-are what would turn two cards' measurements into a family's behaviour — see
+implementations here, but ASUS has published nothing, and three subsystem ids out of thirteen
+is a thin basis for an ABI the kernel would then have to keep. Reports from the other ten
+are what would turn three models' measurements into a family's behaviour — see
 [Unrecognised Astral variant?](#unrecognised-astral-variant) above.
 
 In the meantime the driver is deliberately written as though it were in-tree: standard hwmon
@@ -323,9 +327,10 @@ connector and you would like to support its development:
 | GitHub Sponsors | [github.com/sponsors/ksokolowski](https://github.com/sponsors/ksokolowski) |
 | Ko-fi | [ko-fi.com/styledconsole](https://ko-fi.com/styledconsole) |
 
-**Funding goal — a card on the bench.** Eight Astral subsystem ids are in the driver's table
-and two have now been read on Linux: the reference RTX 5090 OC, and an RTX 5090 LC confirmed
-by an owner report. The other six are listed on the assumption of an identical sensor block,
+**Funding goal — a card on the bench.** Thirteen Astral subsystem ids are in the driver's
+table and three have now been read on Linux: the reference RTX 5090 OC, and the RTX 5090 LC OC
+and plain LC, confirmed by owner reports. The other ten are listed on the assumption of an
+identical sensor block,
 which remains the project's largest unverified claim.
 
 A [card report][card-report] is still the cheapest way to shrink that number, costs you

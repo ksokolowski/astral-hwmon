@@ -35,6 +35,12 @@ struct astral_model {
  * and 0x89ED is ROG-ASTRAL-LC-RTX5090-32G-GAMING. OpenRGB's registry calls
  * 0x89ED the OC model; the BIOS images say otherwise.
  *
+ * The plain (non-OC) models, none yet read on Linux: 0x89E4 is
+ * ROG-ASTRAL-RTX5090-32G-GAMING (TechPowerUp VGA BIOS 277548) and 0x89E5 its
+ * -PF variant (two uploads in the same database), both by the part number in
+ * the BIOS image. 0x89DF and 0x8A2C, the RTX 5080 and its White version, come
+ * from OpenRGB's registry only.
+ *
  * One list, two consumers: the runtime allowlist below and the PCI device table
  * that makes udev autoload this module only on machines that actually have a
  * card. Generated from the same X-macro so they cannot drift apart.
@@ -45,9 +51,13 @@ struct astral_model {
 	X(0x1043, 0x89ec, "ROG Astral RTX 5090 LC OC")			\
 	X(0x1043, 0x89ed, "ROG Astral RTX 5090 LC")			\
 	X(0x1043, 0x89e3, "ROG Astral RTX 5090 OC")			\
+	X(0x1043, 0x89e4, "ROG Astral RTX 5090")			\
+	X(0x1043, 0x89e5, "ROG Astral RTX 5090")			\
 	X(0x1043, 0x89de, "ROG Astral RTX 5080 OC")			\
+	X(0x1043, 0x89df, "ROG Astral RTX 5080")			\
 	X(0x1043, 0x8a2e, "ROG Astral RTX 5090 OC White")		\
 	X(0x1043, 0x8a2b, "ROG Astral RTX 5080 OC White")		\
+	X(0x1043, 0x8a2c, "ROG Astral RTX 5080 White")			\
 	X(0x1043, 0x8a45, "ROG Astral RTX 5080 OC Hatsune Miku")
 
 #define ASTRAL_MODEL_ROW(sv, sd, model)	{ (sv), (sd), (model) },
