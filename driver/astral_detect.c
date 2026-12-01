@@ -25,8 +25,15 @@ struct astral_model {
 
 /*
  * Published ASUS Astral SKU ids (LibreHardwareMonitor's device list, the OpenRGB
- * device registry) plus owner-reported lspci output. Only 0x89E31043 has been
- * read on Linux here; the rest assume an identical sensor block across the family.
+ * device registry) plus owner-reported lspci output. 0x89E3 is the reference
+ * card; 0x89EC and 0x89ED have been read on Linux by owners (issues #1-#3 and
+ * #5). The rest assume an identical sensor block across the family.
+ *
+ * The two LC ids are told apart by the part number ASUS writes into each BIOS
+ * image next to the subsystem id (TechPowerUp VGA BIOS 275809/275810 and
+ * 282016/282017): 0x89EC is ROG-ASTRAL-LC-RTX5090-O32G-GAMING, the OC Edition,
+ * and 0x89ED is ROG-ASTRAL-LC-RTX5090-32G-GAMING. OpenRGB's registry calls
+ * 0x89ED the OC model; the BIOS images say otherwise.
  *
  * One list, two consumers: the runtime allowlist below and the PCI device table
  * that makes udev autoload this module only on machines that actually have a
@@ -35,7 +42,8 @@ struct astral_model {
 #define ASTRAL_MODEL_LIST(X)						\
 	X(0x1043, 0x89ea, "ROG Astral RTX 5090D OC")			\
 	X(0x1043, 0x8a61, "ROG Astral RTX 5090 Matrix")			\
-	X(0x1043, 0x89ec, "ROG Astral RTX 5090 LC")			\
+	X(0x1043, 0x89ec, "ROG Astral RTX 5090 LC OC")			\
+	X(0x1043, 0x89ed, "ROG Astral RTX 5090 LC")			\
 	X(0x1043, 0x89e3, "ROG Astral RTX 5090 OC")			\
 	X(0x1043, 0x89de, "ROG Astral RTX 5080 OC")			\
 	X(0x1043, 0x8a2e, "ROG Astral RTX 5090 OC White")		\

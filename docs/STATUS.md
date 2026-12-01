@@ -146,14 +146,33 @@ all-zero `github.event.before` has not been exercised yet — it fires only when
 history the clone does not have (branch creation, force-push), which no run has done — so it
 stays a watch-item until that happens once.
 
-**Two subsystem ids are Linux-verified, across five cards.** `0x89E31043` on the reference
+**Three subsystem ids are Linux-verified, across six cards.** `0x89E31043` on the reference
 machine and on a second owner's card (issue #4, `ROG-ASTRAL-RTX5090-O32G-GAMING`, kernel 6.8,
 NVIDIA 610.43.02), and `0x89EC1043` confirmed three times by unsolicited owner reports:
 issue #1 (ROG Astral RTX 5090 LC, idle), issue #2 (`ROG-ASTRAL-LC-RTX5090-O32G-GAMING`, the
-LC OC 32 GB) and issue #3 (the same SKU, below). Issues
-#1 and #2 name different SKUs and report the same id, so `0x89EC1043` spans at least both.
-Issue #1 was the first evidence that the sensor block really is shared across the family
-rather than assumed to be.
+LC OC 32 GB) and issue #3 (the same SKU, below). Issue #1 was the first evidence that the
+sensor block really is shared across the family rather than assumed to be.
+
+Issue #5 added `0x89ED1043`, an id the driver did not list, from a card sold as the plain
+ROG Astral LC. It attached with `allow_unknown=1`, the first use of that parameter outside
+this machine, and read about 1 A per pin at idle. The report is also the first on CachyOS,
+kernel 7.3.4 built with Clang and ThinLTO, and the proprietary NVIDIA 620.70.06; the adapter
+name was unchanged.
+
+The two LC ids are settled by the cards' BIOS images, which carry ASUS's part number next to
+the subsystem id: `0x89EC` is the OC Edition (`ROG-ASTRAL-LC-RTX5090-O32G-GAMING`,
+[TechPowerUp 275809](https://www.techpowerup.com/vgabios/275809/asus-rtx5090-32768-250226))
+and `0x89ED` the plain LC (`ROG-ASTRAL-LC-RTX5090-32G-GAMING`,
+[TechPowerUp 282016](https://www.techpowerup.com/vgabios/282016/282016)). That agrees with every
+owner report: issues #2 and #3 are on the OC Edition and read `0x89EC`, and so, almost
+certainly, was issue #1's loosely named card. OpenRGB's device registry calls `0x89ED` the
+OC model, which the BIOS images contradict.
+
+The same report found that DKMS could not build on that kernel: it passed `CC=clang` without
+`LLVM=1`, and GNU ld cannot link a ThinLTO kernel's bitcode objects. `dkms.conf` and
+`make module` now add `LLVM=1` when the kernel's `.config` records both Clang and LLD. That
+logic is checked against fake configs (Clang with LLD, Clang with GNU ld, GCC) and leaves this
+GCC kernel's build unchanged, but no Clang-built kernel has run it yet.
 
 Issue #2 adds what issue #1 could not: a **loaded** reading from a card that is not this one.
 7.92, 8.12, 8.22, 8.34, 8.32 and 8.30 A at 11.90–11.92 V — 49.2 A, about 586 W through the
@@ -180,7 +199,7 @@ frames from this card are now in `tests/data/guard-cases.jsonl`.
 
 The other six ids are still published Astral SKUs listed on that assumption; each wants an
 owner report. The `card-report` issue template is the whole mechanism for closing this — it
-cannot be closed from this machine, and four unprompted reports are proof the mechanism works.
+cannot be closed from this machine, and five unprompted reports are proof the mechanism works.
 
 ## Ruled out — do not re-investigate
 

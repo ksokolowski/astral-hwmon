@@ -150,8 +150,17 @@ KERNEL_CC = $(shell sed -n 's/^CONFIG_CC_VERSION_TEXT="\([^ ]*\).*/\1/p' $(KDIR)
 MODULE_CC = $(if $(shell command -v $(KERNEL_CC) 2>/dev/null),CC=$(KERNEL_CC),)
 endif
 
+# A kernel built with Clang and LLD needs LLVM=1 for external modules too
+# (Documentation/kbuild/llvm.rst): otherwise GNU ld meets the LLVM bitcode a
+# ThinLTO kernel's objects come out as and fails with "unrecognised emulation
+# mode: llvm". Reported in issue #5. Same test as dkms.conf, which cannot use
+# this Makefile. A command-line LLVM= is the caller's choice and is left alone.
+ifeq ($(origin LLVM),undefined)
+MODULE_LLVM = $(if $(shell grep -q '^CONFIG_CC_IS_CLANG=y' $(KDIR)/.config 2>/dev/null && grep -q '^CONFIG_LD_IS_LLD=y' $(KDIR)/.config 2>/dev/null && echo y),LLVM=1,)
+endif
+
 module: ## Build the kernel module against the running kernel
-	$(MAKE) -C $(KDIR) M=$(CURDIR)/driver $(MODULE_CC) modules
+	$(MAKE) -C $(KDIR) M=$(CURDIR)/driver $(MODULE_CC) $(MODULE_LLVM) modules
 
 module-clean: ## Clean kernel build artefacts
 	$(MAKE) -C $(KDIR) M=$(CURDIR)/driver clean

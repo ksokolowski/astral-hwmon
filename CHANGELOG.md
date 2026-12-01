@@ -4,6 +4,29 @@ Notable changes per release. The version lives in `dkms.conf` and is mirrored by
 `MODULE_VERSION()` and `pyproject.toml`; `astral-guard` takes its `--version` string from
 `dkms.conf` via the Makefile, so it cannot drift.
 
+## Unreleased
+
+### Added
+
+- `1043:89ED`, the plain ROG Astral RTX 5090 LC (`ROG-ASTRAL-LC-RTX5090-32G-GAMING`),
+  reported in issue #5. That card attached only with `allow_unknown=1`, and udev did not
+  autoload the module for it.
+
+### Changed
+
+- `1043:89EC` is now named "ROG Astral RTX 5090 LC OC", the model the id belongs to:
+  `ROG-ASTRAL-LC-RTX5090-O32G-GAMING`. The part numbers ASUS writes into the cards' BIOS
+  images pair `89EC` with the OC Edition and `89ED` with the plain LC (TechPowerUp VGA BIOS
+  275809 and 282016). Owners of that card will see the new name in the kernel log.
+
+### Fixed
+
+- DKMS failed to build on kernels built with Clang and LLD, CachyOS's among them. `dkms.conf`
+  passed `CC=clang` but not `LLVM=1`, so GNU ld met the LLVM bitcode a ThinLTO kernel's
+  objects come out as and stopped with `unrecognised emulation mode: llvm`. `dkms.conf` and
+  `make module` now pass `LLVM=1` when the kernel's `.config` records both Clang and LLD. The
+  reporter of issue #5 found the cause and patched it locally.
+
 ## 0.3.2 — 2026-11-19
 
 ### Fixed

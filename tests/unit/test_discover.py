@@ -60,9 +60,15 @@ def test_empty_sysfs_returns_none(tmp_path: Path) -> None:
 
 
 def test_allowlist_matches_windows_project() -> None:
-    """The eight published ASUS Astral SKU ids this driver targets."""
-    assert len(ASTRAL_SUBSYSTEM_IDS) == 8
+    """The eight published ASUS Astral SKU ids, plus 0x89ED from an owner report."""
+    assert len(ASTRAL_SUBSYSTEM_IDS) == 9
     assert ASTRAL_SUBSYSTEM_IDS[RTX5090_OC] == "ROG Astral RTX 5090 OC"
+
+
+def test_second_lc_id_is_recognised(tmp_path: Path) -> None:
+    """Issue #5: an LC card reporting 0x89ED needed allow_unknown=1 to attach."""
+    build_sysfs(tmp_path, subsystem=0x89ED1043, adapters={1: "NVIDIA i2c adapter 1 at 1:00.0"})
+    assert find_astral_adapter(str(tmp_path)) == 1
 
 
 def test_matches_real_sysfs_name_with_pci_suffix(tmp_path: Path) -> None:

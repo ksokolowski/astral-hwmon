@@ -24,12 +24,17 @@ _ADAPTER_RE = re.compile(r"^NVIDIA i2c adapter (\d+)\b")
 # Subsystem ids in DWORD form (device << 16 | vendor), the form both NVAPI and
 # NVML report. Sourced from published ASUS Astral SKU ids (LibreHardwareMonitor's
 # device list and the OpenRGB device registry) plus owner-reported lspci output.
-# Only 0x89E31043 has been read on Linux here; the rest are listed on the
-# assumption that the sensor block is identical across the Astral family.
+# 0x89E31043 is the reference card, and owners have read 0x89EC1043 (issues #1-#3)
+# and 0x89ED1043 (issue #5) on Linux. The rest are listed on the assumption that
+# the sensor block is identical across the Astral family. The two LC ids are
+# told apart by the part number each BIOS image carries beside its subsystem id
+# (TechPowerUp VGA BIOS 275809 and 282016): 0x89EC is the LC OC Edition
+# (ROG-ASTRAL-LC-RTX5090-O32G-GAMING), 0x89ED the plain LC (-32G-GAMING).
 ASTRAL_SUBSYSTEM_IDS: dict[int, str] = {
     0x89EA1043: "ROG Astral RTX 5090D OC",
     0x8A611043: "ROG Astral RTX 5090 Matrix",
-    0x89EC1043: "ROG Astral RTX 5090 LC",
+    0x89EC1043: "ROG Astral RTX 5090 LC OC",
+    0x89ED1043: "ROG Astral RTX 5090 LC",
     0x89E31043: "ROG Astral RTX 5090 OC",
     0x89DE1043: "ROG Astral RTX 5080 OC",
     0x8A2E1043: "ROG Astral RTX 5090 OC White",

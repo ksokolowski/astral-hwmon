@@ -47,7 +47,8 @@ including non-Astral RTX 5080/5090 cards.
 | `1043:89E3` | ROG Astral RTX 5090 OC | yes |
 | `1043:89EA` | ROG Astral RTX 5090D OC | inherited |
 | `1043:8A61` | ROG Astral RTX 5090 Matrix | inherited |
-| `1043:89EC` | ROG Astral RTX 5090 LC | yes |
+| `1043:89EC` | ROG Astral RTX 5090 LC OC | yes |
+| `1043:89ED` | ROG Astral RTX 5090 LC | yes |
 | `1043:89DE` | ROG Astral RTX 5080 OC | inherited |
 | `1043:8A2E` | ROG Astral RTX 5090 OC White | inherited |
 | `1043:8A2B` | ROG Astral RTX 5080 OC White | inherited |
@@ -55,17 +56,19 @@ including non-Astral RTX 5080/5090 cards.
 
 "Inherited" means the id is a published Astral SKU listed on the assumption that the sensor
 block is identical across the family. The RTX 5090 OC and the RTX 5090 LC have been read on
-Linux: the OC here and by one owner report, the LC by three owner reports, idle and under load
+Linux: the OC here and by one owner report, the LC by four owner reports, idle and under load
 up to ~586 W. One LC owner checked all six wires with a DC clamp meter and found they agree
 with the driver. The same card then caught a cable with failing contacts ([issue #3][issue-3],
-[data](docs/measurements/2026-10-24/)). `1043:89EC`
-covers more than one LC SKU name: both the plain LC and the LC OC 32 GB report it. **A report
+[data](docs/measurements/2026-10-24/)). The LC comes under two ids: `1043:89EC` is the OC Edition
+(`ROG-ASTRAL-LC-RTX5090-O32G-GAMING`) and `1043:89ED` the plain LC (`-32G-GAMING`), as both
+the owner reports and the part numbers in the cards' BIOS images show. **A report
 from any of the other six is the single most useful contribution to this project**, and there
 is a [card report issue template][card-report] for it. Reports that it does *not* work are
 just as welcome.
 
 [card-report]: https://github.com/ksokolowski/astral-hwmon/issues/new?template=card-report.yml
 [issue-3]: https://github.com/ksokolowski/astral-hwmon/issues/3
+[issue-5]: https://github.com/ksokolowski/astral-hwmon/issues/5
 
 Requires NVIDIA's kernel driver — open or proprietary, either registers the adapters —
 which is what exposes the GPU's I2C buses. The in-tree drivers do not; see
@@ -90,6 +93,11 @@ rather try before committing.
 **Secure Boot:** DKMS signs the module with your MOK key, but that key has to be enrolled
 (`mokutil --import /var/lib/shim-signed/mok/MOK.der`, then confirm at the next boot) or the
 kernel will refuse to load it. Nothing to do if Secure Boot is off.
+
+**Clang-built kernels:** a kernel built with Clang and LLD, such as CachyOS's, needs
+`LLVM=1` for out-of-tree modules too. Both `make module` and DKMS read the kernel's `.config`
+and pass it themselves ([issue #5][issue-5]). If the build still fails with
+`unrecognised emulation mode: llvm`, please open an issue.
 
 Remove with `make dkms-remove`.
 
