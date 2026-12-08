@@ -4,7 +4,7 @@ Notable changes per release. The version lives in `dkms.conf` and is mirrored by
 `MODULE_VERSION()` and `pyproject.toml`; `astral-guard` takes its `--version` string from
 `dkms.conf` via the Makefile, so it cannot drift.
 
-## Unreleased
+## 0.3.3 — 2026-12-08
 
 ### Added
 
@@ -30,7 +30,8 @@ Notable changes per release. The version lives in `dkms.conf` and is mirrored by
   passed `CC=clang` but not `LLVM=1`, so GNU ld met the LLVM bitcode a ThinLTO kernel's
   objects come out as and stopped with `unrecognised emulation mode: llvm`. `dkms.conf` and
   `make module` now pass `LLVM=1` when the kernel's `.config` records both Clang and LLD. The
-  reporter of issue #5 found the cause and patched it locally.
+  reporter of issue #5 found the cause, and confirmed the fix on CachyOS's 7.3.4 kernel
+  (Clang 23, ThinLTO, LLD) with no local patch.
 
 ## 0.3.2 — 2026-11-19
 

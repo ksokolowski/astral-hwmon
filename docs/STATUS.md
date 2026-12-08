@@ -1,4 +1,4 @@
-# Status — 2026-11-19
+# Status — 2026-12-08
 
 Where the project stands, what is verified, what is open, and
 which theories have already been ruled out so nobody re-investigates them.
@@ -6,7 +6,7 @@ which theories have already been ruled out so nobody re-investigates them.
 ## Working
 
 Built, DKMS-installed, and **attaching automatically at boot** on the reference machine
-(Ubuntu 26.10, kernel 7.3.0-11, NVIDIA 615.71.09, ROG Astral RTX 5090 OC `0x89E31043`, chip
+(Ubuntu 26.10, kernel 7.3.0-15, NVIDIA 620.73.04, ROG Astral RTX 5090 OC `0x89E31043`, chip
 usually on `i2c-4` at `0x2b`). The bus number is not stable across boots: one 7.3 boot put
 the chip on `i2c-9`. The driver finds it by adapter name, so nothing depends on the number.
 Twelve read-only hwmon channels plus `update_interval`, visible to `sensors` and anything on
@@ -170,9 +170,11 @@ OC model, which the BIOS images contradict.
 
 The same report found that DKMS could not build on that kernel: it passed `CC=clang` without
 `LLVM=1`, and GNU ld cannot link a ThinLTO kernel's bitcode objects. `dkms.conf` and
-`make module` now add `LLVM=1` when the kernel's `.config` records both Clang and LLD. That
-logic is checked against fake configs (Clang with LLD, Clang with GNU ld, GCC) and leaves this
-GCC kernel's build unchanged, but no Clang-built kernel has run it yet.
+`make module` now add `LLVM=1` when the kernel's `.config` records both Clang and LLD. The
+reporter confirmed it on that kernel with no local patch: DKMS built, signed and installed
+the module unattended, and it attached as "ROG Astral RTX 5090 LC" without `allow_unknown`.
+The logic is also checked against fake configs (Clang with LLD, Clang with GNU ld, GCC) and
+leaves this GCC kernel's build unchanged.
 
 Issue #2 adds what issue #1 could not: a **loaded** reading from a card that is not this one.
 7.92, 8.12, 8.22, 8.34, 8.32 and 8.30 A at 11.90–11.92 V — 49.2 A, about 586 W through the
